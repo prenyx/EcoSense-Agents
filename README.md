@@ -8,11 +8,11 @@ The prototype focuses on traceable, decision-support information. AI assists wit
 ## Project scope
 
 The initial prototype focuses on:
-
 - **Regions:** EU focus countries (Germany, Italy, France, and Türkiye) and Northern USA.
 - **End markets:** Food, pharmaceuticals, e-commerce, and packaging converting.
 - **Technology themes:** Packaging material changes, cellulose-based joining, monomaterials, hot- and cool-melt adhesives, and alternative joining technologies.
 - **Signal drivers:** Cost, regulation, and sustainability.
+- **Scope boundaries:** The analysis focuses on packaging, particularly converting, and the Food, Pharma, and E-Commerce end markets. The woodworking market is excluded. Broad trend analysis is not a standalone focus; relevant developments are captured through signals, with particular attention to regulatory risks affecting the selected markets.
 
 The prototype is intentionally limited in scope. It is not intended to provide exhaustive global coverage or statistically prove market trends. It aims to organize evidence and highlight signal clusters and changes between analysis runs.
 
