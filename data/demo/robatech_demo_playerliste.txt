@@ -1,0 +1,41 @@
+Agent;Gruppe;Player / Rahmenwerk;Sitz;Signal-Region;Quellentyp;Status;Robatech-Bestätigung
+Ecosystem Actors;End users & brand owners;Nestlé;CH;je Signal;Newsroom, Nachhaltigkeitsbericht;Wireframe;ausstehend
+Ecosystem Actors;End users & brand owners;Mars;USA;je Signal;Newsroom, Nachhaltigkeitsbericht;Wireframe;ausstehend
+Ecosystem Actors;End users & brand owners;Unilever;UK;je Signal;Newsroom, Nachhaltigkeitsbericht;Wireframe;ausstehend
+Ecosystem Actors;End users & brand owners;Danone;FR;je Signal;Newsroom, Nachhaltigkeitsbericht;Wireframe;ausstehend
+Ecosystem Actors;End users & brand owners;Coca-Cola;USA;je Signal;Newsroom, Nachhaltigkeitsbericht;von Projektteam ergänzt;ausstehend
+Ecosystem Actors;Packaging producers;Fiber converters / Carton producers / Hybrid packaging;-;je Signal;Fachpresse, Messen;Wireframe (nur Kategorien, Namen fehlen);ausstehend
+Ecosystem Actors;Packaging producers;Smurfit Westrock;IE (unbelegt);je Signal;Newsroom, Patente;geprüft (Web);ausstehend
+Ecosystem Actors;Packaging producers;Mondi;AT/UK (unbelegt);je Signal;Newsroom, Patente;ungeprüft;ausstehend
+Ecosystem Actors;Packaging producers;Huhtamaki;FI (unbelegt);je Signal;Newsroom, Patente;ungeprüft;ausstehend
+Ecosystem Actors;Packaging machinery OEMs;Syntegon;DE;je Signal;Messen, Newsroom;Wireframe;ausstehend
+Ecosystem Actors;Packaging machinery OEMs;Sidel;FR;je Signal;Messen, Newsroom;Wireframe;ausstehend
+Ecosystem Actors;Packaging machinery OEMs;Krones;DE;je Signal;Messen, Newsroom;Wireframe;ausstehend
+Ecosystem Actors;Packaging machinery OEMs;Coesia;IT;je Signal;Messen, Newsroom;Wireframe;ausstehend
+Ecosystem Actors;Packaging machinery OEMs;Gerhard Schubert;DE;je Signal;Messen, Newsroom;geprüft (Web);ausstehend
+Ecosystem Actors;Packaging machinery OEMs;KHS;DE (unbelegt);je Signal;Messen, Newsroom;ungeprüft;ausstehend
+Ecosystem Actors;Adhesive manufacturers;Henkel;DE;je Signal;Newsroom, Patente;Wireframe;ausstehend
+Ecosystem Actors;Adhesive manufacturers;Jowat;DE;je Signal;Newsroom, Patente;Wireframe;ausstehend
+Ecosystem Actors;Adhesive manufacturers;H.B. Fuller;USA;je Signal;Newsroom, Patente;Wireframe;ausstehend
+Ecosystem Actors;Adhesive manufacturers;Bostik;FR;je Signal;Newsroom, Patente;Wireframe;ausstehend
+Ecosystem Actors;Adhesive application device manufacturers;Robatech;CH;-;Referenz;Wireframe;ausstehend
+Ecosystem Actors;Adhesive application device manufacturers;Nordson;USA;je Signal;Patente, Newsroom;Wireframe;ausstehend
+Ecosystem Actors;Adhesive application device manufacturers;Valco Melton;USA;je Signal;Patente, Newsroom;Wireframe;ausstehend
+Ecosystem Actors;Adhesive application device manufacturers;Baumer hhs;DE;je Signal;Patente, Newsroom;Wireframe;ausstehend
+Ecosystem Actors;Alternative joining technologies (neue Gruppe);Herrmann Ultraschall;DE;je Signal;Patente, Fachpresse;geprüft (Web);ausstehend
+Ecosystem Actors;Alternative joining technologies (neue Gruppe);Branson (Emerson);USA (unbelegt);je Signal;Patente, Fachpresse;ungeprüft;ausstehend
+Ecosystem Actors;Research & academia;ZHAW;CH;je Signal;Forschungsseiten, Veranstaltungsprogramme;Wireframe;ausstehend
+Ecosystem Actors;Research & academia;PTS;DE (unbelegt);je Signal;Forschungsseiten, Veranstaltungsprogramme;Wireframe;ausstehend
+Ecosystem Actors;Research & academia;Fraunhofer-Institute;DE (unbelegt);je Signal;Preprints, Patente;ungeprüft;ausstehend
+Ecosystem Actors;Startups / VC (neue Gruppe);noch keine Namen;-;je Signal;VC-Deals, Messe-Ausstellerlisten;offen;ausstehend
+Regulatory;Regulators & standards;PPWR - Verordnung (EU) 2025/40;-;EU (DE, IT, FR);EU-Rechtstexte;recherchiert;ausstehend
+Regulatory;Regulators & standards;ESPR / DPP, REACH / PFAS, Maschinenverordnung;-;EU;EU-Rechtstexte;Wireframe;ausstehend
+Regulatory;Regulators & standards;Cyber Resilience Act, Lieferkettengesetz;-;EU;EU- und nationale Quellen;aus Interview Service;ausstehend
+Regulatory;Regulators & standards;Nationale EPR-Systeme;-;DE, IT, FR;Nationale Register;Wireframe;ausstehend
+Regulatory;Regulators & standards;Design-for-Recycling-Leitlinien (4evergreen);-;EU;Verbandsseiten;Wireframe;ausstehend
+Regulatory;Regulators & standards;Packaging Waste Control Regulation, GEKAP, Pfandsystem, Zero Waste, Einwegkunststoffverbot, Lebensmittelkontakt, türkische CLP;-;Türkiye;Amtsblatt, Umwelt- und Landwirtschaftsministerium;recherchiert;ausstehend
+Regulatory;Regulators & standards;Kalifornien - SB 54 (EPR, PRO);-;USA, Kalifornien;Staatsgesetz, PRO-Seiten;recherchiert;ausstehend
+Regulatory;Regulators & standards;Oregon - Plastic Pollution and Recycling Modernization Act;-;USA, Oregon;Staatsgesetz, PRO-Seiten;recherchiert;ausstehend
+Regulatory;Regulators & standards;Maine - erstes Verpackungs-EPR-Gesetz;-;USA, Maine;Staatsgesetz, PRO-Seiten;recherchiert;ausstehend
+Regulatory;Regulators & standards;Colorado - Kreislauf- und EPR-Programm;-;USA, Colorado;Staatsgesetz, PRO-Seiten;recherchiert;ausstehend
+Regulatory;Recyclers & test labs;INGEDE, Aticelca, CEPI;-;EU;Testmethoden, Bewertungen;Wireframe;ausstehend
