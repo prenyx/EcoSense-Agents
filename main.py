@@ -497,7 +497,7 @@ def create_app():
             "Die CLI-Befehle (run, status, rag) funktionieren auch ohne FastAPI."
         )
 
-    app = FastAPI(title="EcoSense Agents API", version="1.0.0")
+    app = FastAPI(title="EcoSense Agents API", version="1.1.0")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=CORS_ORIGINS,
@@ -505,6 +505,20 @@ def create_app():
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @app.get("/")
+    def root() -> dict[str, Any]:
+        return {
+            "service": "EcoSense Agents API",
+            "version": "1.1.0",
+            "docs": "/docs",
+            "health": "/api/health",
+            "endpoints": [
+                "/api/health", "/api/agents", "/api/agents/{agent}/run", "/api/agents/runs",
+                "/api/signals", "/api/players/candidates", "/api/factchecks",
+                "/api/regulatory/frameworks", "/api/snapshots", "/api/delta/compute", "/api/rag/ask",
+            ],
+        }
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
@@ -742,15 +756,31 @@ def cmd_rag(args: argparse.Namespace) -> int:
     return 0
 
 
+def resolve_bind(host: str | None, port: int | None) -> tuple[str, int]:
+    """Bind-Adresse bestimmen.
+
+    Lokal: 127.0.0.1:8000. Auf einem Host, der PORT setzt (Render, Railway, Fly …):
+    0.0.0.0 und genau dieser Port — sonst findet der Proxy den Dienst nicht.
+    """
+    env_port = os.getenv("PORT")
+    env_host = os.getenv("HOST")
+    resolved_host = host or env_host or ("0.0.0.0" if env_port else "127.0.0.1")
+    resolved_port = port or int(env_port or 8000)
+    return resolved_host, resolved_port
+
+
 def cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
 
-    print(f"[main] EcoSense API auf http://{args.host}:{args.port} (Modell: {LLM_MODEL})")
+    host, port = resolve_bind(args.host, args.port)
+    print(f"[main] EcoSense API auf http://{host}:{port} (Modell: {LLM_MODEL})")
     print(f"[main] Daten: {CURATED_DIR}")
+    print(f"[main] Quellen: {SOURCES_DIR} | LLM-Backend: {os.getenv('ECOSENSE_LLM_BACKEND', 'transformers')}")
+    print(f"[main] CORS erlaubt: {', '.join(CORS_ORIGINS)}")
     for key, spec in AGENT_SPECS.items():
         state = "gefunden" if spec["file"].is_file() else "FEHLT"
         print(f"[main] Agent {key:9s}: {spec['file'].name} ({state})")
-    uvicorn.run(create_app(), host=args.host, port=args.port, log_level=args.log_level)
+    uvicorn.run(create_app(), host=host, port=port, log_level=args.log_level)
     return 0
 
 
@@ -759,8 +789,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command")
 
     serve = sub.add_parser("serve", help="HTTP-API starten (Standard)")
-    serve.add_argument("--host", default="127.0.0.1")
-    serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument("--host", default=None, help="Standard: 127.0.0.1, mit PORT gesetzt: 0.0.0.0")
+    serve.add_argument("--port", type=int, default=None, help="Standard: $PORT oder 8000")
     serve.add_argument("--log-level", default="info")
     serve.set_defaults(func=cmd_serve)
 

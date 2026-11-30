@@ -1,0 +1,55 @@
+# Render-Blueprint für die EcoSense Agents API.
+# Entweder dieses File ins Repo legen (Render → New → Blueprint) oder die Werte
+# im Dashboard unter "New → Web Service" von Hand eintragen (siehe unten).
+
+services:
+  - type: web
+    name: ecosense-agents-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py serve
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+
+      # --- LLM -------------------------------------------------------------
+      # Auf Render läuft kein Qwen3-8B: "transformers" würde beim ersten Lauf
+      # den Speicher sprengen. Deshalb eine OpenAI-kompatible API nutzen
+      # (Ollama/vLLM auf eigener GPU, oder ein Hosting-Anbieter für Qwen3-8B).
+      - key: ECOSENSE_LLM_BACKEND
+        value: openai
+      - key: ECOSENSE_LLM_BASE_URL
+        sync: false          # z. B. https://<host>/v1
+      - key: ECOSENSE_LLM_MODEL
+        value: Qwen/Qwen3-8B
+      - key: ECOSENSE_LLM_API_KEY
+        sync: false
+      - key: ECOSENSE_LLM_TIMEOUT
+        value: "300"
+
+      # --- CORS ------------------------------------------------------------
+      # Kommagetrennt. Lovable-Preview und die veröffentlichte Domain eintragen,
+      # z. B. https://preview--ecosense.lovable.app,https://ecosense.lovable.app
+      - key: ECOSENSE_CORS_ORIGINS
+        sync: false
+
+      # --- Sonstiges -------------------------------------------------------
+      - key: ECOSENSE_AGENT_RELOAD
+        value: "0"
+
+# Dashboard-Variante (falls kein Blueprint):
+#   Language:        Python 3
+#   Build Command:   pip install -r requirements.txt
+#   Start Command:   python main.py serve
+#   Health Check:    /api/health
+# main.py liest PORT und bindet dann automatisch auf 0.0.0.0 — ohne diese
+# Anpassung wäre der Dienst auf Render nicht erreichbar (Bind auf 127.0.0.1).
+#
+# Wichtig zur Persistenz: das Dateisystem von Render ist flüchtig. Alles, was die
+# Agenten in data/ schreiben, ist nach dem nächsten Deploy oder Neustart weg.
+# Für dauerhafte CSVs einen Render Disk (kostenpflichtig) mounten und
+# ECOSENSE_DATA_DIR / ECOSENSE_STORAGE_DIR auf diesen Pfad setzen.
