@@ -514,7 +514,7 @@ def create_app():
             "docs": "/docs",
             "health": "/api/health",
             "endpoints": [
-                "/api/health", "/api/agents", "/api/agents/{agent}/run", "/api/agents/runs",
+                "/api/health", "/api/export", "/api/agents", "/api/agents/{agent}/run", "/api/agents/runs",
                 "/api/signals", "/api/players/candidates", "/api/factchecks",
                 "/api/regulatory/frameworks", "/api/snapshots", "/api/delta/compute", "/api/rag/ask",
             ],
@@ -535,6 +535,22 @@ def create_app():
     @app.get("/api/agents")
     def agents() -> dict[str, Any]:
         return run_status()
+
+    @app.get("/api/export")
+    def export() -> dict[str, Any]:
+        """Alles, was die Web-App braucht, in einem Aufruf.
+
+        Gleiche Struktur wie die Datei aus web_export.py — die UI kann zuerst
+        hier fragen und bei Fehler dieselbe Datei statisch laden.
+        """
+        try:
+            import web_export
+        except ImportError as exc:
+            raise HTTPException(status_code=503, detail=f"web_export.py fehlt: {exc}") from exc
+        try:
+            return web_export.build_bundle(CURATED_DIR, STORAGE_DIR, model=LLM_MODEL)
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(status_code=500, detail=f"Export fehlgeschlagen: {exc}") from exc
 
     @app.post("/api/agents/{agent}/run")
     def run(agent: str, payload: RunRequest | None = None) -> dict[str, Any]:
